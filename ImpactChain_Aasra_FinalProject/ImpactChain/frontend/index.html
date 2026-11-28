@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#174b39" />
+  <meta name="description" content="ImpactChain is an educational blockchain donation vault featuring the Aasra (AAS) test token and five causes." />
+  <title>ImpactChain — Aasra, Every Contribution Counts</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- All icons are local SVG symbols; no icon service is required. -->
+  <svg aria-hidden="true" class="svg-sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.5 8.6c0 4.2-8.5 10-8.5 10S3.5 12.8 3.5 8.6a4.6 4.6 0 0 1 8.5-2.3 4.6 4.6 0 0 1 8.5 2.3Z"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="ic-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9V6a2 2 0 0 1 2-2h13m0 9h3m-5 0h1"/></symbol>
+    <symbol id="ic-external" viewBox="0 0 24 24"><path d="M13 5h6v6m-9 3 9-9"/><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="ic-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8z"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1ZM12 5v15"/></symbol>
+    <symbol id="ic-medical" viewBox="0 0 24 24"><path d="M5 7h14v11H5zM9 3h6v4M9 12h6m-3-3v6"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18"/></symbol>
+    <symbol id="ic-food" viewBox="0 0 24 24"><path d="M5 3v8a4 4 0 0 0 8 0V3M9 3v18m10-18v18M15 3c5 2 5 9 0 11V3Z"/></symbol>
+    <symbol id="ic-paw" viewBox="0 0 24 24"><path d="M8 15c1-2 3-3 4-3s3 1 4 3l2 2c2 2 0 5-2.5 4-2-.8-5-.8-7 0C6 22 4 19 6 17zm-3-4c-2-1-2-5 0-5s3 4 2 5M10 8c-1-2 0-5 2-5s3 3 2 5m4 3c-1-1 0-5 2-5s2 4 0 5"/></symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ic-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9C8 9 5 8 5 5a2 2 0 0 1 3-2c2 1 3 4 4 6Zm0 0c4 0 7-1 7-4a2 2 0 0 0-3-2c-2 1-3 4-4 6Z"/></symbol>
+  </svg>
+
+  <div class="topline" role="note"><span class="dot"></span> EDUCATIONAL TESTNET PROTOTYPE <span class="topline-divider">/</span> NO REAL-MONEY DONATIONS</div>
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="ImpactChain home">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40C15 34 8 28 8 20c0-6 4-10 9-10 4 0 6 2 7 5 1-3 4-5 8-5 5 0 9 4 9 10 0 8-8 14-17 20Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 39V22m0 8-7-5m7 1 7-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span><strong>ImpactChain</strong><small>POWERED BY AASRA</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#causes" class="nav-link">Our causes</a>
+        <a href="#transparency" class="nav-link">Transparency</a>
+        <a href="#impact" class="nav-link">My impact</a>
+        <a href="#admin" class="nav-link">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="network-tag" id="networkTag"><span class="network-dot"></span><span id="networkLabel">Sepolia</span></div>
+        <button type="button" class="btn btn-dark btn-connect" id="connectButton"><svg class="ico"><use href="#ic-wallet"/></svg><span id="connectLabel">Connect wallet</span></button>
+        <button class="icon-button mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><svg class="ico"><use href="#ic-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice notice-preview container" id="previewBanner" hidden><svg class="ico"><use href="#ic-spark"/></svg><span><strong>Preview mode:</strong> contract addresses are not configured. Browse the design; blockchain actions will unlock after Sepolia deployment.</span></div>
+    <div class="notice notice-error container" id="rpcBanner" hidden><svg class="ico"><use href="#ic-clock"/></svg><span id="rpcErrorMessage">Public blockchain data is temporarily unavailable.</span></div>
+
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-line"></span> COMMUNITY-LED. CHAIN-VERIFIED.</div>
+          <h1>Every act of kindness <em>leaves an impact.</em></h1>
+          <p class="hero-description">Discover meaningful causes, contribute with Aasra tokens, and follow every movement of your donation — openly, transparently, on the blockchain.</p>
+          <div class="hero-buttons">
+            <a href="#causes" class="btn btn-primary">Explore causes <svg class="ico"><use href="#ic-arrow"/></svg></a>
+            <a href="#how-it-works" class="btn btn-outline">How it works <svg class="ico"><use href="#ic-arrow"/></svg></a>
+          </div>
+          <div class="hero-proof"><span class="proof-icons"><i>♥</i><i>✓</i><i>✳</i></span><span>Built on transparency.<br><strong>Inspired by compassion.</strong></span></div>
+        </div>
+        <div class="hero-art">
+          <img class="hero-photo" src="assets/hero-hands.webp" alt="Illustration of hands nurturing a seedling together" fetchpriority="high" />
+          <div class="hero-photo-shade"></div>
+          <div class="hero-photo-label"><span class="photo-label-icon"><svg class="ico"><use href="#ic-heart"/></svg></span><span>Little things make<br><strong>a lasting difference.</strong></span></div>
+          <div class="hero-floating-stat"><span class="stat-icon"><svg class="ico"><use href="#ic-shield"/></svg></span><span><strong>On-chain clarity</strong><small>See where every AAS goes</small></span></div>
+          <div class="floating-ring"></div>
+        </div>
+      </div>
+      <div class="container hero-stat-row">
+        <div><strong>05</strong><span>Meaningful causes</span></div>
+        <span class="stat-separator"></span>
+        <div><strong>100 <small>AAS</small></strong><span>Free claim per wallet</span></div>
+        <span class="stat-separator"></span>
+        <div><strong>100%</strong><span>Visible token movements</span></div>
+        <span class="hero-stat-note">Transparency with purpose, not just promises.</span>
+      </div>
+    </section>
+
+    <section class="causes-section section-pad" id="causes">
+      <div class="container">
+        <div class="section-heading-row">
+          <div><div class="eyebrow">OUR CAUSES <span class="tiny-diamond">✦</span> YOUR IMPACT</div><h2>Choose where your <em>heart goes.</em></h2><p>Five meaningful initiatives. One shared belief that every contribution counts.</p></div>
+          <span class="count-chip"><span class="live-dot"></span> 5 campaigns</span>
+        </div>
+        <div class="cause-grid" id="campaignGrid" aria-live="polite"></div>
+        <div class="cause-note"><svg class="ico"><use href="#ic-shield"/></svg> All campaigns are fictional educational demonstrations. Tokens are not real-world charity payments.</div>
+      </div>
+    </section>
+
+    <section class="claim-section" id="claim">
+      <div class="container claim-card">
+        <div class="claim-decoration deco-one"></div><div class="claim-decoration deco-two"></div>
+        <div class="claim-left"><div class="eyebrow light">YOUR GIVING JOURNEY BEGINS HERE</div><h2>Your first 100 AAS<br><em>are on us.</em></h2><p>Connect MetaMask and claim your Aasra demo tokens once. Then support any cause close to you.</p><div class="claim-meta"><svg class="ico"><use href="#ic-shield"/></svg><span id="claimStatus">Connect your wallet to check eligibility.</span></div></div>
+        <div class="claim-right"><div class="token-medal"><div class="medal-inner"><span>✦</span><strong>AAS</strong><small>AASRA</small></div></div><button type="button" class="btn btn-cream" id="claimButton" disabled>Claim 100 AAS <svg class="ico"><use href="#ic-arrow"/></svg></button><span class="claim-footnote">One claim per wallet · Sepolia testnet gas required</span></div>
+      </div>
+    </section>
+
+    <section class="transparency-section section-pad" id="transparency">
+      <div class="container">
+        <div class="section-heading-row"><div><div class="eyebrow">THE OPEN LEDGER</div><h2>Trust is good. <em>Proof is better.</em></h2><p>Follow confirmed incoming and outgoing AAS transfers across all campaigns.</p></div><a id="vaultExplorerLink" href="https://sepolia.etherscan.io" target="_blank" rel="noopener noreferrer" class="text-link">View on Etherscan <svg class="ico"><use href="#ic-external"/></svg></a></div>
+        <div class="transparency-grid">
+          <article class="metric metric-primary"><span class="metric-icon"><svg class="ico"><use href="#ic-heart"/></svg></span><span class="metric-label">TOTAL CONTRIBUTED</span><div class="metric-value" id="totalDonated">—</div><div class="metric-foot">Cumulative on-chain donations</div><span class="metric-background">✳</span></article>
+          <article class="metric"><span class="metric-icon soft"><svg class="ico"><use href="#ic-shield"/></svg></span><span class="metric-label">CURRENTLY IN VAULT</span><div class="metric-value" id="totalHeld">—</div><div class="metric-foot">Funds awaiting release</div></article>
+          <article class="metric"><span class="metric-icon warm"><svg class="ico"><use href="#ic-arrow"/></svg></span><span class="metric-label">RELEASED TO RECIPIENTS</span><div class="metric-value" id="totalReleased">—</div><div class="metric-foot">Token movements to assigned wallets</div></article>
+        </div>
+        <div class="ledger-panel">
+          <div class="panel-head"><div><h3>Activity ledger</h3><p>Publicly recorded donation and release events</p></div><div class="panel-head-right"><select id="activityFilter" aria-label="Filter ledger activity"><option value="all">All activity</option><option value="donate">Donations</option><option value="release">Releases</option></select><button type="button" class="round-refresh" id="refreshButton" aria-label="Refresh blockchain data" title="Refresh blockchain data">↻</button></div></div>
+          <div class="event-list" id="activityList"><div class="empty-state"><span>◌</span><strong>No live activity loaded</strong><small>Deploy the contracts or connect to the network to see verified events.</small></div></div>
+          <div class="ledger-bottom"><span><svg class="ico"><use href="#ic-lock"/></svg> Public transactions are verifiable. Recipient spending is not independently verified.</span><span id="ledgerSource">Sepolia testnet</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-section section-pad" id="impact">
+      <div class="container impact-layout">
+        <div class="impact-intro"><div class="eyebrow">YOUR IMPACT, YOUR STORY</div><h2>Goodness deserves<br>to be <em>remembered.</em></h2><p>Every AAS you contribute becomes part of your on-chain giving story. Your achievements are based on actual donations, not extra token rewards.</p><div class="impact-help"><svg class="ico"><use href="#ic-shield"/></svg><span>Connected wallets are public blockchain addresses. We do not ask for names or personal accounts.</span></div></div>
+        <div class="impact-dashboard" id="impactDashboard"><div class="dash-header"><div><span class="dash-eyebrow">MY IMPACT</span><h3>Your giving journey</h3></div><span class="dash-wallet" id="dashboardWallet">Wallet not connected</span></div><div class="dash-stats"><div><span>Total donated</span><strong id="myTotal">—</strong></div><div><span>AAS balance</span><strong id="myBalance">—</strong></div><div><span>Causes helped</span><strong id="myCauses">—</strong></div></div><div class="badge-area"><div class="badge-medal" id="badgeMedal">✦</div><div><span class="tiny-heading">YOUR RECOGNITION</span><h4 id="badgeTitle">Your impact starts here</h4><p id="badgeDescription">Connect your wallet to see your donor badge.</p><div class="progress-track"><div id="badgeProgress" class="progress-fill"></div></div></div></div><div class="dash-details"><div class="dash-subhead">Causes you've supported</div><div id="myCauseList" class="my-cause-list"><div class="mini-empty">Your supported causes will appear here.</div></div><div class="dash-subhead dash-subhead-history">Your transactions</div><div id="donorHistory" class="my-history"><div class="mini-empty">Connect MetaMask to view your verified donation history.</div></div></div></div>
+      </div>
+    </section>
+
+    <section class="admin-section section-pad" id="admin">
+      <div class="container admin-layout"><div><div class="eyebrow">THE RESPONSIBILITY SIDE</div><h2>Accountable by <em>design.</em></h2><p>Only the authorized vault administrator can release tokens to a campaign's designated recipient. Every release permanently records its explanation.</p><div class="admin-warning"><svg class="ico"><use href="#ic-shield"/></svg> The contract enforces authorization — hiding website buttons is not a security mechanism.</div></div><div class="admin-card"><div id="adminLocked" class="admin-locked"><div class="admin-lock-icon"><svg class="ico"><use href="#ic-lock"/></svg></div><h3>Restricted access</h3><p>Connect the vault owner's wallet on Sepolia to manage releases.</p><span class="admin-pill">Admin authorization required</span></div><form id="adminForm" class="admin-form" hidden><div class="admin-form-title"><span>Release campaign funds</span><span class="admin-active">● Verified admin</span></div><label for="releaseCampaign">Campaign</label><select id="releaseCampaign" required><option value="0">Roshni — Education</option><option value="1">Sehat — Healthcare</option><option value="2">Rahat — Emergency Relief</option><option value="3">Dastarkhwan — Food Support</option><option value="4">Meher Paws — Animal Welfare</option></select><div class="release-balance" id="releaseBalance">Vault balance: — AAS</div><label for="releaseAmount">Amount (AAS)</label><input id="releaseAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20" required /><label for="releaseReason">Public explanation (3–160 bytes)</label><textarea id="releaseReason" rows="3" maxlength="160" placeholder="e.g. Education supplies allocation" required></textarea><div class="release-recipient" id="releaseRecipient">Recipient: —</div><button id="releaseButton" class="btn btn-primary" type="submit">Release to assigned wallet <svg class="ico"><use href="#ic-arrow"/></svg></button><p class="admin-disclaimer">The explanation and token movement become public. This does not prove off-chain expenditure.</p></form></div></div>
+    </section>
+
+    <section class="how-section section-pad" id="how-it-works"><div class="container"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Four steps to <em>meaningful giving.</em></h2><div class="steps-grid"><div><span class="step-number">01</span><div class="step-icon"><svg class="ico"><use href="#ic-wallet"/></svg></div><h3>Connect your wallet</h3><p>Open MetaMask on Ethereum Sepolia. Your wallet is your on-chain identity.</p></div><div><span class="step-number">02</span><div class="step-icon"><svg class="ico"><use href="#ic-gift"/></svg></div><h3>Claim AAS tokens</h3><p>Get 100 demonstration AAS once per wallet. Testnet ETH pays transaction gas.</p></div><div><span class="step-number">03</span><div class="step-icon"><svg class="ico"><use href="#ic-heart"/></svg></div><h3>Support a cause</h3><p>Pick one of five campaigns, approve your tokens, and make a donation.</p></div><div><span class="step-number">04</span><div class="step-icon"><svg class="ico"><use href="#ic-shield"/></svg></div><h3>Follow the journey</h3><p>Verify on-chain donations, vault balances, and the admin's recorded releases.</p></div></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-grid"><div><a href="#home" class="footer-brand"><span class="footer-heart">♥</span> ImpactChain</a><p>Aasra — Every Contribution Counts.</p><small>MG3012 Blockchain Technology for Business · Fall 2026</small></div><div><strong>Explore</strong><a href="#causes">Our causes</a><a href="#transparency">The ledger</a><a href="#impact">My impact</a></div><div><strong>Important</strong><p>Educational prototype. Fictional campaigns, nonredeemable AAS test tokens, and illustrative imagery. Not a registered charity or real donation platform.</p></div></div><div class="container footer-bottom"><span>© 2026 ImpactChain. Created for educational demonstration.</span><span>Made with purpose <span aria-hidden="true">♥</span> & verified token records</span></div></footer>
+
+  <dialog id="donationDialog" class="donation-modal" aria-labelledby="modalTitle"><div class="modal-shell"><button class="modal-close icon-button" id="closeModal" aria-label="Close donation dialog" type="button"><svg class="ico"><use href="#ic-close"/></svg></button><div class="modal-image-wrap"><img id="modalImage" src="assets/roshni.webp" alt="" /></div><div class="modal-body"><div class="eyebrow">SUPPORT A CAUSE</div><h2 id="modalTitle">Campaign name</h2><p id="modalDescription">Campaign description</p><div class="modal-progress-row"><span>Funds raised</span><strong id="modalRaised">—</strong></div><div class="progress-track"><div id="modalProgress" class="progress-fill"></div></div><div class="modal-progress-note"><span id="modalPercent">—</span><span id="modalGoal">Goal —</span></div><form id="donateForm"><label for="donationAmount">Donation amount in AAS</label><div class="amount-grid" id="amountPresets"><button type="button" class="amount-preset" data-amount="10">10 AAS</button><button type="button" class="amount-preset selected" data-amount="25">25 AAS</button><button type="button" class="amount-preset" data-amount="50">50 AAS</button><button type="button" class="amount-preset" data-amount="100">100 AAS</button></div><div class="amount-input-wrap"><input id="donationAmount" type="text" inputmode="decimal" autocomplete="off" value="25" aria-label="Custom donation amount" required /><span>AAS</span></div><div class="donation-legal"><svg class="ico"><use href="#ic-lock"/></svg><span>Final demo donation. Your tokens enter the campaign's vault until an authorized release. No refunds.</span></div><button id="donateButton" class="btn btn-primary btn-wide" type="submit">Donate 25 AAS <svg class="ico"><use href="#ic-arrow"/></svg></button><p class="modal-hint" id="modalHint">A MetaMask confirmation is required. You may first be asked to approve spending.</p></form></div></div></dialog>
+  <div class="toast-root" id="toastRoot" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="logic.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

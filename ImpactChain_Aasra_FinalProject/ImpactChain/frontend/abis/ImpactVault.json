@@ -1,0 +1,11 @@
+[
+  "function donate(uint8 campaignId,uint256 amount)",
+  "function releaseFunds(uint8 campaignId,uint256 amount,string explanation)",
+  "function getCampaignStats(uint8 campaignId) view returns (uint256 goal,uint256 donated,uint256 held,uint256 released,address recipient)",
+  "function getDonorStats(address donor) view returns (uint256 donated,uint8 supportedCauses)",
+  "function getDonorCampaignTotal(address donor,uint8 campaignId) view returns (uint256 amount)",
+  "function owner() view returns (address)",
+  "function token() view returns (address)",
+  "event Donated(address indexed donor,uint8 indexed campaignId,uint256 amount)",
+  "event FundsReleased(uint8 indexed campaignId,address indexed recipient,uint256 amount,string explanation)"
+]
