@@ -1,4 +1,3 @@
-
 window.IMPACTCHAIN_CONFIG = {
   chainId: 11155111,
   chainName: "Sepolia",
@@ -9,6 +8,5 @@ window.IMPACTCHAIN_CONFIG = {
 
   vaultAddress: "0x5922500d559e06c79ef261ead7b08e4b05d90777",
 
-  vaultDeploymentBlock: 12229845
+  vaultDeploymentBlock: 12229901
 };
-  
