@@ -9,6 +9,22 @@ ImpactChain is a responsive decentralized application (dApp) for tracking **demo
 
 ImpactChain proves **on-chain token movements**, not how real-world charities spend their funds. The photographs are **illustrative generated imagery**, not actual campaign beneficiaries.
 
+## Live deployment — Ethereum Sepolia
+
+The project's two contracts are deployed on **Ethereum Sepolia** (chain ID **11155111**). The student reports successfully completing the claim, donation, release and dashboard steps on 28 November 2026.
+
+| Detail | Public deployment value |
+|---|---|
+| Network | Ethereum Sepolia (11155111) |
+| AasraToken (AAS) | [0x8009004Ac444f74c210F707b3819DfDda76D6192](https://sepolia.etherscan.io/address/0x8009004Ac444f74c210F707b3819DfDda76D6192) |
+| ImpactVault | [0x5922500d559E06C79ef261EAD7B08E4b05D90777](https://sepolia.etherscan.io/address/0x5922500d559E06C79ef261EAD7B08E4b05D90777) |
+| Vault deployment block | **12229901** |
+| Repository | [Ibrahim245529/ImpactChain-Aasra](https://github.com/Ibrahim245529/ImpactChain-Aasra) |
+
+**Reported Sepolia demonstration:** Claimed **100 AAS**, donated **10 AAS** to **Roshni**, then released **5 AAS** to its designated recipient through the admin panel. Afterward, the user observed **10 AAS total donated, 5 AAS still held, and 5 AAS released**. The `screenshots/` folder contains six captured files for the live website and Etherscan; transaction hashes were not supplied in this README. This is **user-reported test evidence**, not an independent audit of the on-chain transactions.
+
+The public admin/recipient addresses and network information are documented in [deployment.json](deployment.json). No recovery phrases or private keys are stored in this project.
+
 ## The five campaigns
 
 | ID | Campaign | Focus | Goal |
@@ -78,12 +94,12 @@ ImpactChain/
 ├── tests/
 │   ├── ImpactChainSelfTest.sol
 │   └── frontend.test.cjs
-├── screenshots/                 # Clearly labeled *preview* screenshots
+├── screenshots/                 # Six user-captured live website/Etherscan screenshots
 ├── README.md
 ├── DEPLOYMENT_GUIDE.md
 ├── DEMO_SCRIPT.md
 ├── TEST_PLAN.md
-└── deployment.json              # Intentionally blank until deployed
+└── deployment.json              # Public Sepolia deployment metadata
 ```
 
 ## Quick start: view the website
@@ -97,13 +113,13 @@ ImpactChain/
    ```
 
 4. Visit `http://localhost:8000` in Chrome with MetaMask installed.
-5. Until the real contract addresses are configured, you will see **Preview mode**. This mode is only for examining the design; donation buttons cannot send transactions, and the ledger does **not** show fake balances.
+5. This repository is **already configured for Sepolia**. Connect MetaMask to Sepolia to claim or donate; the public transparency view can read the deployed vault without wallet connection. If you see Preview mode or an RPC error, check `frontend/config.js` and your internet connection.
 
 Do **not** open `index.html` with a `file://` URL: browsers block local `fetch()` calls used for the contract ABI files. The `ethers.js` script and optional web fonts require internet access.
 
-## Activate live transactions
+## Connect to the already deployed Sepolia contracts
 
-Follow **[DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)** step by step. Deploy the two contracts in Remix using your own MetaMask account with testnet ETH. Then edit `frontend/config.js`:
+The frontend is configured in [frontend/config.js](frontend/config.js), using the **real deployed contract addresses** and the vault creation block:
 
 ```js
 window.IMPACTCHAIN_CONFIG = {
@@ -111,13 +127,15 @@ window.IMPACTCHAIN_CONFIG = {
   chainName: "Sepolia",
   explorerBaseUrl: "https://sepolia.etherscan.io",
   rpcUrl: "https://ethereum-sepolia-rpc.publicnode.com",
-  tokenAddress: "PASTE_REAL_TOKEN_ADDRESS",
-  vaultAddress: "PASTE_REAL_VAULT_ADDRESS",
-  vaultDeploymentBlock: 12345678 // REPLACE with the real vault deployment block
+  tokenAddress: "0x8009004ac444f74c210f707b3819dfdda76d6192",
+  vaultAddress: "0x5922500d559e06c79ef261ead7b08e4b05d90777",
+  vaultDeploymentBlock: 12229901
 };
 ```
 
-`vaultDeploymentBlock` is necessary for complete donation/release event history. If it is zero, current contract totals may still load but the website will **not claim to have a complete history**. Use the actual block from the vault creation transaction. Some free public RPCs limit log ranges or requests; if historical events fail to load, switch to a Sepolia RPC that permits `eth_getLogs` for the relevant ranges.
+There is **no hosted frontend URL** yet; run the website locally as described above. To **redeploy from scratch**, follow [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) and replace all network-specific addresses with the newly created contracts. Do not reuse temporary Remix VM addresses.
+
+The deployment block lets the website request donation and release events from the start of the vault's on-chain history. Some public RPC services limit historical log queries; if the activity ledger fails to load, try another reputable Sepolia RPC provider.
 
 ### Typical donor transaction
 
@@ -155,17 +173,17 @@ See **[DEMO_SCRIPT.md](DEMO_SCRIPT.md)** for a timed 2–3 minute script. Set up
 
 ## Submission checklist
 
-- [ ] Contracts compiled and tested in Remix
-- [ ] Both contracts deployed to **Sepolia**
-- [ ] `frontend/config.js` updated with actual token address, vault address and deployment block
-- [ ] All five recipient wallets verified and documented
-- [ ] Real donation and real admin-release transactions verified on Sepolia Etherscan
-- [ ] Live screenshots captured to replace clearly labeled preview screenshots
-- [ ] `deployment.json` updated with real public metadata (no secrets)
-- [ ] GitHub repository uploaded and URL added to `deployment.json`
-- [ ] Frontend tested at desktop and mobile widths
-- [ ] ZIP submitted in Google Classroom by **29 November 2026, 23:59 PKT**
-- [ ] 2–3 minute live demo rehearsed
+- [x] Both contracts compiled; core claim/donate/release flow manually tested in Remix VM (student-reported)
+- [x] AasraToken and ImpactVault deployed to **Sepolia** (student-reported; addresses above)
+- [x] `frontend/config.js` contains the deployed token/vault addresses and block **12229901**
+- [x] Five recipient public addresses and admin address recorded in `deployment.json`
+- [x] Claim **100 AAS**, donate **10 AAS** to Roshni, and release **5 AAS**; transparency amounts checked (student-reported)
+- [x] Six files uploaded under `screenshots/` with live demo/Etherscan filenames (image content not independently reviewed)
+- [x] Public GitHub repository and `deployment.json` supplied
+- [ ] Add exact Sepolia transaction hashes to `TEST_PLAN.md` for a fully reproducible audit trail
+- [ ] Run any remaining negative test cases you want to claim as completed
+- [ ] Verify the downloaded ZIP contains the latest files, then **submit it in Google Classroom by 29 November 2026, 23:59 PKT**
+- [ ] Rehearse the 2–3 minute live presentation
 
 ## Security and limitations
 
